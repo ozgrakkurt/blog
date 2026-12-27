@@ -186,7 +186,7 @@ We have to run subprocesses to implement compilation, linking and running tests/
 
 It is easy to do this via `std::process` but there is a problem:
 - Subprocesses aren't automatically killed when the build-system process stops. This is particularly problematic for us because we
-abort as soon as we encounter an error, reason for this approach is explained more in the `Error Handling` section.
+abort as soon as we encounter an error, reason for this approach is explained more in the [`Error Handling`](#d-error-handling) section.
 
 We can work around this by making the compiler subprocesses write to a `*.<random>.tmp` file and rename that tmp file onto the target path after it is done.
 This way if the build system is killed, the compiler subprocess writes to some random path and exits, the build system is dead at that point so the tmp file doesn't
@@ -248,7 +248,7 @@ We want to panic as soon as we hit an error as described [here](https://neugieri
 This is a problem for testing since it is harder to test functions that panic on error. We alleviate this problem by having an `*_impl` function
 that does return a `Result` and the wrapper function panicking on error. So we can test the inner `*_impl` function more thoroughly.
 
-This is also a problem in rust because it does unwind on panic by default. The method to fix this issue was explained in the `Language` section.
+This is also a problem in rust because it does unwind on panic by default. The method to fix this issue was explained in the [`Language`](#2-language) section.
 
 Aborting in the middle of the program also introduces problems with cache corruption or other corruption because of IO. We avoid this issue by
 doing atomic writes using write+rename pattern. We also order our writes carefully so a crash in the middle of a build doesn't leave some invalid file
@@ -268,7 +268,7 @@ If user requests a build profile, we just do some regular timing collection in t
 This feature is very important because it is used for optimizing the build system and it is also very important on the c++ side because the c++ projects
 developer can view this profile to understand what part of code is causing compilation time blowup and change that code.
 
-Having a generic `Command` abstraction as described in the `Command Abstraction` section is very useful to have a streamlined profiling system. Since every significant thing
+Having a generic `Command` abstraction as described in the [`Command Abstraction`](#g-command-abstraction) section is very useful to have a streamlined profiling system. Since every significant thing
 the build system does is a `Command` we can measure and collect the timings in one place. [The implementation](https://github.com/ozgrakkurt/zxbs/blob/1ea60909116d6abcbe0f31651cf8e1f0f026a89b/src/tracer.rs) ends up being simple for what it is.
 
 ##### f) Dependency Graph
