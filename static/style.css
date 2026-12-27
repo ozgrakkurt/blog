@@ -115,3 +115,10 @@ img { max-width: 100%; height: auto; }
 
 /* hr: space only, no visible line */
 hr { border: none; margin: 2rem 0; }
+
+hr.footer-divider {
+  border-top: 1px solid var(--fg);
+  width: calc(var(--content-width) - 2rem);
+  max-width: calc(100% - 2rem);
+  margin: 0 auto;
+}
