@@ -37,11 +37,11 @@ Niche optimizations are possible when handling blockchain data because it is ord
 
 Blockchain infrastructure projects still mainly use general purpose tools that come with (mostly) unneeded features like random inserts, random updates, deletes, compaction. These features are nice, but they come with an efficiency price.
 
-Specialized solutions improve efficiency by exploiting the properties of blockchain data. For example, many data providers like [Tenderly](https://docs.tenderly.co/) are building high-performance versions of standard APIs like [eth\_getLogs](https://docs.tenderly.co/node/rpc-reference/ethereum-mainnet/eth_getLogs) based on proprietary and ad-hoc solutions.
+Specialized solutions improve efficiency by exploiting the properties of blockchain data. For example, many data providers like [Tenderly](https://docs.tenderly.co/introduction) are building high-performance versions of standard APIs like [eth\_getLogs](https://docs.tenderly.co/node-rpc/rpc-reference) based on proprietary and ad-hoc solutions.
 
 Specialized solutions achieve better efficiency but this approach stifles development of the whole ecosystem because different teams are not aware of each others’ work.
 
-A better approach is to have a set of generic open-source tools that are used to build specific products. This approach is also getting more popular in general database ecosystem with tools like [DataFusion](https://datafusion.apache.org/), [Polars](https://pola.rs/), [Velox](https://github.com/facebookincubator/velox), [DuckDB](https://duckdb.org/).
+A better approach is to have a set of generic open-source tools that are used to build specific products. This approach is also getting more popular in general database ecosystem with tools like [DataFusion](https://datafusion.apache.org/), [Polars](https://polars.io/), [Velox](https://github.com/velox-foundation/velox), [DuckDB](https://duckdb.org/).
 
 I believe this is the way to go so I’ll implement open source libraries that show that these improvements are possible. I’ll be writing about each piece as I implement them and I will try to integrate them into existing projects to prove this idea. Development will be in the open so anyone can contribute or use the libraries.
 
@@ -75,7 +75,7 @@ Another benefit of this layout is that recent data is always in memory. This fit
 
 *Note: It is easy enough to implement full or partial consistency so writes are not lost in case of a restart. But in-memory tip model is better for systems that just take raw blockchain data and store it. Bacause it can have low latency on writes, less IO, less disk tear.*
 
-**State data** is more challenging because it has to be in a specific layout to make proof generation and point reads fast. [Firewood](https://www.avax.network/blog/introducing-firewood-a-next-generation-database-built-for-high-throughput-blockchains) is an example at specializing for blockchain use case to improve efficiency for state data storage.
+**State data** is more challenging because it has to be in a specific layout to make proof generation and point reads fast. [Firewood](https://www.avalanche.com/about/blog/introducing-firewood-a-next-generation-database-built-for-high-throughput-blockchains) is an example at specializing for blockchain use case to improve efficiency for state data storage.
 
 ### b) Indexing and Filtering
 
