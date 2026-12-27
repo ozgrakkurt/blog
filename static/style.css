@@ -1,0 +1,113 @@
+/* ---- Theme variables ---- */
+:root {
+  --bg: #f4f4f4;
+  --fg: #1f1f1f;
+  --muted: #666;
+  --border: #d4d4d4;
+  --code-bg: #e7e7e7;
+  --link: #0366d6;
+  --content-width: 45rem;
+}
+
+html[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --fg: #e4e4e4;
+  --muted: #999;
+  --border: #333;
+  --code-bg: #2a2a2a;
+  --link: #6cb6ff;
+}
+
+/* ---- Base ---- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ---- Layout: header / main / footer share a centered column ---- */
+header, main, footer {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+header { padding-top: 2rem; }
+main   { padding: 1rem 1rem 2rem; }
+footer { padding-bottom: 3rem; color: var(--muted); font-size: 0.9rem; }
+
+/* ---- Nav: two ULs, pushed to opposite sides ---- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+}
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+nav a {
+  color: var(--fg);
+  text-decoration: none;
+}
+nav a:hover { color: var(--link); }
+nav strong { font-weight: 600; }
+
+/* ---- Links ---- */
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Headings ---- */
+h1, h2, h3, h4 { line-height: 1.25; margin-top: 2rem; }
+
+/* ---- Code ---- */
+code, kbd, samp {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+
+/* ---- Tables ---- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.95em;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+th { background: var(--code-bg); font-weight: 600; }
+tr:nth-child(even) td { background: rgba(128, 128, 128, 0.06); }
+
+/* ---- Misc ---- */
+blockquote {
+  border-left: 4px solid var(--border);
+  margin: 1rem 0;
+  padding: 0 1rem;
+  color: var(--muted);
+}
+img { max-width: 100%; height: auto; }
+
+/* hr: space only, no visible line */
+hr { border: none; margin: 2rem 0; }
