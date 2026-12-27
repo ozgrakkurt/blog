@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+  <div>
+    <h2>
+      {{ page.title }}
+    </h2>
+    <hr/>
+    <small><i><u>Posted {{ page.date | date(format="%Y-%m-%d") }}</u></i></small>
+  </div>
+  </div>
+    <div class="text-justify">
+      {{ page.content | safe }}
+    </div>
+  </div>
+</div>
+{% endblock content %}

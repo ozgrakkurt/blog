@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div>
+    <h2 class="title">
+      {{ section.title }}
+    </h2>
+    <hr/>
+    <ul>
+      {% for page in section.pages %}
+      <li>
+        <a href="{{ page.path | safe }}">{{ page.title }}</a>
+        |
+        <small><i><u>{{ page.date | date(format="%Y-%m-%d") }}</u></i></small>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock content %}
+

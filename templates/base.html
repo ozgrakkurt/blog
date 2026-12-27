@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+   <head>
+      <link rel="stylesheet" href="/pico.classless.min.css">
+      <meta charset="utf-8">
+      <title>{{ config.title }}</title>
+   </head>
+  <body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="/"><strong>About</strong></a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://github.com/ozgrakkurt">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    {% block content %} {% endblock %}
+  </main>
+  <footer>
+  </footer>
+</html>
