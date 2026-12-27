@@ -1,7 +1,7 @@
 +++
 title = "Building a C++ Build System with C++ Modules Support"
 date = 2026-12-27
-draft = true
+draft = false
 toc = false
 images = []
 tags = ["untagged"]
@@ -312,3 +312,15 @@ functions like `memcpy` or `_start` inside these `lib` files.
 We need to have a lock so multiple build system runs don't cause race issues if the user accidentally runs a command in parallel while another one is running.
 
 To solve this we just implement what cargo implements, code for this is [here](https://github.com/ozgrakkurt/zxbs/blob/1ea60909116d6abcbe0f31651cf8e1f0f026a89b/src/lock.rs).
+
+##### j) Build Everything Always
+
+Most build systems build things only when needed to achieve the requested output. So the build graph is calculated starting from the output.
+
+We always build everything so we can calculate the build graph starting from the source directory. I feel like this difference made implementation easier.
+
+This behavior is just because this is what I expect from the build system. I expect to clone a repo then run build and expect it to finish fast and to produce a binary that
+I can use on my computer. It is also nice if it runs the tests while doing this so I am sure the binary can actually work on my pc. Of course the tests also need to be fairly fast
+in order for this to be practical.
+
+All of this works well together in my usecase since I expect the total build + test time to be less than 5 seconds (It is currently ~400ms on my computer for ~20k LOC).
