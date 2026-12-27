@@ -7,12 +7,15 @@ images = []
 tags = ["untagged"]
 +++
 
+This blog post is a soup of ideas and points that I found important while implementing a build system. I expect it will be interesting to people that
+ want to implement build systems or people that are interested in build systems.
+
 I have been using [cmake with ninja](https://github.com/ozgrakkurt/zx-old/tree/bfc067fc0bbbf85be963de0c8e5f28c5f829d23d/kit)
 and [python script with ninja](https://github.com/ozgrakkurt/zx-old/tree/bfc067fc0bbbf85be963de0c8e5f28c5f829d23d/shin) configurations to organize my C/C++ code.
 
-It was fine for some time but then making progress on the project got tough because of skill issues, so I started reading random stuff online to pass time instead
+It was fine for some time but then making progress on the C++ project got tough because of skill issues, so I started reading random stuff online to pass time instead
 of working. Then I found out about C++ modules, read about them in [clang docs](https://clang.llvm.org/docs/StandardCPlusPlusModules.html). I thought I should waste
-some time making a build system, so I could avoid working on the actual project I was supposed to work on.
+some time making a build system so I could avoid working on the actual project I was supposed to work on.
 
 Source code for this project is on [github](https://github.com/ozgrakkurt/zxbs).
 
@@ -62,15 +65,19 @@ I do think the technical specifics and the perspective of the project will be us
 This section goes over the language choice for implementation and the effects of it. You can skip to next section if you are only
 interested in how the build system actually works.
 
-I considered using python, go, rust and c++ for this.
+I considered using zig, python, go, rust and c++ for this.
+
+My favorite language to write is zig, but it is unfortunately unstable so I don't use it for anything.
 
 Didn't use python because it is slow and I don't like writing it.
 
-I tried go and it was great for a bit but I started to find it insufferable to write after a couple of days.
+I tried go and it was great for a bit, but I started to find it insufferable to write as the project got bigger.
 
-I thought about using C++ since that is what I want to use in the end. But I didn't use "std C++", I want to write my kind of C++.
-Also this is a build system and not a database, it doesn't require low level memory handling or io optimizations,
-especially since it will use clang anyway and clang is a bit heavy anyways.
+I thought about using C++ since that is what I want to use in the end. But I don't want use "std C++", I want to write my kind of C++.
+But I need the build system to write my kind of C++.
+Also the reason to use C++ (for me) is the low level control I get.
+But this is a build system and not a database, it doesn't require low level memory handling or IO optimizations,
+especially since it will use clang and clang is a bit (?) heavy/slow.
 
 So I decided to use rust since I know how to write it and I know it fits my goals well enough.
 
