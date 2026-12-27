@@ -1,12 +1,12 @@
----
-title: "Building an Open Source Data Stack for Blockchain"
-extra: { "author": "Ozgur Akkurt" }
-draft: false 
-toc: false
-images:
-tags:
-  - untagged
----
++++
+title = "Building an Open Source Data Stack for Blockchain"
+date = 2024-11-12
+extra = { author = "Ozgur Akkurt" }
+draft = false
+toc = false
+images = []
+tags = ["untagged"]
++++
 
 ## TL;DR
 

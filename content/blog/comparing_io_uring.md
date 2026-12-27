@@ -1,12 +1,12 @@
----
-title: "Benchmarking io_uring(direct_io) configurations using fio"
-extra: { "author": "Ozgur Akkurt" }
-draft: false 
-toc: false
-images:
-tags:
-  - untagged
----
++++
+title = "Benchmarking io_uring(direct_io) configurations using fio"
+date = 2025-08-16
+extra = { author = "Ozgur Akkurt" }
+draft = false
+toc = false
+images = []
+tags = ["untagged"]
++++
 
 ## Intro
 

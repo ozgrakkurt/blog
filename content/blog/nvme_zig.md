@@ -1,12 +1,12 @@
----
-title: "Hitting Peak File IO Performance with Zig"
-extra: { "author": "Ozgur Akkurt" }
-draft: false 
-toc: false
-images:
-tags:
-  - untagged
----
++++
+title = "Hitting Peak File IO Performance with Zig"
+date = 2025-09-04
+extra = { author = "Ozgur Akkurt" }
+draft = false
+toc = false
+images = []
+tags = ["untagged"]
++++
 
 ## Intro
 
